@@ -194,7 +194,7 @@ The term COND appears in the ``Typical Value'' column of this documentation (it 
 
   \hline
   % \pagebreak
-  0.75 \Tstrut & Control Rule Buffer (multiplier between 0-1.0 or -1) & \multirow{1}{1cm}[-0.25cm]{\parbox{12cm}{Control rule catch or $F_{TARGET}$ as a fraction of selected catch or $F_{MSY}$ proxy. The buffer will be applied to reduce catch from the estimated OFL. The buffer value is a value between 0-1.0 where a value of 1.0 would set catch equal to the OFL. As example if the buffer is applied to catch (Control Rule option 3 or 4 above) the catch will equal the buffer times the OFL. Alternatively a value of -1 will allow the user to input a forecast year specific control rule fraction (added in v.3.30.13).}} \Bstrut\\ 
+  0.75 \Tstrut & Control Rule Buffer (multiplier between 0-1.0 or -1) & \multirow{1}{1cm}[-0.25cm]{\parbox{12cm}{Control rule catch or $F_{TARGET}$ as a fraction of selected catch or $F_{MSY}$ proxy. The buffer will be applied to reduce catch from the estimated \gls{ofl}. The buffer value is a value between 0-1.0 where a value of 1.0 would set catch equal to the \gls{ofl}. As example if the buffer is applied to catch (Control Rule option 3 or 4 above) the catch will equal the buffer times the \gls{ofl}. Alternatively a value of -1 will allow the user to input a forecast year specific control rule fraction (added in v.3.30.13).}} \Bstrut\\ 
     & & \Bstrut\\
     & & \Bstrut\\
     & & \Bstrut\\
@@ -210,13 +210,13 @@ The term COND appears in the ``Typical Value'' column of this documentation (it 
 
   \hline
   %\pagebreak
-  3 \Tstrut & Number of forecast loops & \multirow{1}{1cm}[-0.25cm]{\parbox{12cm}{SS3 sequentially goes through the forecast up to three times.}} \\
-    & 1 = OFL only; & \\
-    & 2 = ABC control rule and buffers; & \\
+  3 \Tstrut & Number of forecast loops & \multirow{1}{1cm}[-0.25cm]{\parbox{12cm}{\gls{ss3} sequentially goes through the forecast up to three times.}} \\
+    & 1 = \gls{ofl} only; & \\
+    & 2 = \gls{abc} control rule and buffers; & \\
     & 3 = set catches equal to control rule or input catch and redo forecast implementation error. & \Bstrut\\
 
   \hline
-  3 \Tstrut & \hyperlink{appendB}{First forecast loop with stochastic recruitment} & \multirow{1}{1cm}[-0.25cm]{\parbox{12cm}{If this is set to 1 or 2, then OFL and ABC will be calculated as if there was perfect knowledge about future recruitment deviations. If running a long forecast (e.g., 10-100 years) it is recommended to run without recruitment deviations because running long forecasts where recruitment deviations aren't turned on until loop 3 may have poor results (e.g., crashed stock), especially if below mean forecast recruitment is assumed (via \hyperlink{FcastRecruitment}{Base recruitment in forecast} option, next input line).}} \Bstrut\\
+  3 \Tstrut & \hyperlink{appendB}{First forecast loop with stochastic recruitment} & \multirow{1}{1cm}[-0.25cm]{\parbox{12cm}{If this is set to 1 or 2, then \gls{ofl} and \gls{abc} will be calculated as if there was perfect knowledge about future recruitment deviations. If running a long forecast (e.g., 10-100 years) it is recommended to run without recruitment deviations because running long forecasts where recruitment deviations aren't turned on until loop 3 may have poor results (e.g., crashed stock), especially if below mean forecast recruitment is assumed (via \hyperlink{FcastRecruitment}{Base recruitment in forecast} option, next input line).}} \Bstrut\\
     & & \\
     & & \\
     & & \\
@@ -225,7 +225,7 @@ The term COND appears in the ``Typical Value'' column of this documentation (it 
 
   \hline
   % \pagebreak
-  1 \Tstrut & \hyperlink{ForeSpawn}{Base recruitment in forecast:} \hypertarget{FcastRecruitment}{} & \multirow{1}{1cm}[-0.25cm]{\parbox{12cm}{This option controls the base recruitment (to which deviations are applied) in the forecast, or taking the mean of a range of historical recruitments after all adjustments and deviations were applied. For options 1 and 2, the next value read is a scalar applied to the base. Option 4 requires the user set the \hyperlink{FcastRecDevPhase}{forecast recruitment deviation phase} to negative (specifically -1 to get constant mean in MCMC) and the \hyperlink{RecDevEndYear}{last year of recruitment deviations} is the \hyperlink{EndYear}{end year}.}} \\
+  1 \Tstrut & \hyperlink{ForeSpawn}{Base recruitment in forecast:} \hypertarget{FcastRecruitment}{} & \multirow{1}{1cm}[-0.25cm]{\parbox{12cm}{This option controls the base recruitment (to which deviations are applied) in the forecast, or taking the mean of a range of historical recruitments after all adjustments and deviations were applied. For options 1 and 2, the next value read is a scalar applied to the base. Option 4 requires the user set the \hyperlink{FcastRecDevPhase}{forecast recruitment deviation phase} to negative (specifically -1 to get constant mean in \gls{mcmc}) and the \hyperlink{RecDevEndYear}{last year of recruitment deviations} is the \hyperlink{EndYear}{end year}.}} \\
     & 0 = spawner recruit curve; & \\
     & 1 = value*(spawner recruit curve); & \\
     & 2 = value*(virgin recruitment); & \\
@@ -236,7 +236,7 @@ The term COND appears in the ``Typical Value'' column of this documentation (it 
   0.7 \Tstrut & Scalar/multiplier applied to base & \multirow{1}{1cm}[-0.05cm]{\parbox{12cm}{Scalar is ignored unless option 1 and 2 is selected.}} \Bstrut\\
 
   \hline
-  0 & HCR\_anchor & Starting with v.3.30.24, 0 or 2 uses unfished benchmark SSB (old hardwired approach); 1 = virgin SSB; 3 = BMSY \Tstrut\Bstrut\\
+  0 & HCR\_anchor & Starting with v.3.30.24, 0 or 2 uses unfished benchmark \gls{ssb} (old hardwired approach); 1 = virgin \gls{ssb}; 3 = BMSY \Tstrut\Bstrut\\
   
   \hline
   %\pagebreak
@@ -405,7 +405,7 @@ The protection level is used in conjunction with the control rule cutoff. If the
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{images/ProtectionLevel.png}
-    \caption{ABC buffer versus relative stock size. The green line shows the ABC buffer for a target reference point of 0.4 SSB\textsubscript{0}, a limit reference point of 0.2 SSB\textsubscript{0}, and default ABC buffer of 0.85. The red line matches the green line, except there is a protection level at 0.3 SSB\textsubscript{0}.}
+    \caption{\gls{abc} buffer versus relative stock size. The green line shows the \gls{abc} buffer for a target reference point of 0.4 \gls{ssb}\textsubscript{0}, a limit reference point of 0.2 \gls{ssb}\textsubscript{0}, and default \gls{abc} buffer of 0.85. The red line matches the green line, except there is a protection level at 0.3 \gls{ssb}\textsubscript{0}.}
     \label{fig:ProtectionLevel}
 \end{figure}
 
